@@ -50,3 +50,4 @@ Un numéro de téléphone ne peut être que client, livreur ou vendeur (ou perso
 ## Version de la base
 
 Le dashboard attend la base à jour jusqu'à `20261208000002_site_hours.sql` (voir `../supabase/README.md`), ou `installation_complete.sql`.
+"# Blue-energy-Dashboard" 
