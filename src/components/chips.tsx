@@ -14,8 +14,12 @@ const ORDER_TONE: Record<string, Tone> = {
   annulee: "grey",
 };
 
-export function OrderStatusChip({ status }: { status: string }) {
-  return <Chip tone={ORDER_TONE[status] ?? "grey"}>{STATUS_LABEL[status] ?? status}</Chip>;
+/** Achat au point de vente : pas de livraison, la commande est « prête à retirer » puis « remise ». */
+const PICKUP_LABEL: Record<string, string> = { preparee: "Prête à retirer", cloturee: "Remise" };
+
+export function OrderStatusChip({ status, mode }: { status: string; mode?: string }) {
+  const label = (mode === "achat" && PICKUP_LABEL[status]) || STATUS_LABEL[status] || status;
+  return <Chip tone={ORDER_TONE[status] ?? "grey"}>{label}</Chip>;
 }
 
 const BOTTLE_TONE: Record<string, Tone> = {

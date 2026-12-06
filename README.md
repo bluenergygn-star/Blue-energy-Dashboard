@@ -34,7 +34,7 @@ Connexion par email et mot de passe, réservée aux rôles administrateur, dispa
 | Menu | Contenu |
 |---|---|
 | Aperçu | indicateurs du jour, file d'attente, ventes scannées en direct, points de vente à surveiller |
-| Commandes et affectation | file par statut (dont **Annulées** par le client), affectation d'un livreur en un clic, **rattachement à un point de vente** (le vendeur du site la voit et est prévenu à chaque étape), saisie d'un appel ou d'un message WhatsApp (refusée si le numéro est celui d'un livreur ou d'un vendeur), historique des statuts. Une livraison est clôturée quand le client scanne sa bouteille |
+| Commandes et affectation | file par statut (dont **Annulées** par le client), **type de commande** (livraison ou achat au point de vente, gaz ou matériel à remplacer), onglet **Retraits** pour les achats (pas de livreur : le vendeur du site prépare puis remet la commande), affectation d'un livreur en un clic, **rattachement à un point de vente** (le vendeur du site la voit et est prévenu à chaque étape), saisie d'un appel ou d'un message WhatsApp (refusée si le numéro est celui d'un livreur ou d'un vendeur), historique des statuts. Une livraison est clôturée quand le client scanne sa bouteille |
 | Livreurs | comptes, courses du jour, pesées, délai moyen, espèces à remettre |
 | Clients | fiche unique par numéro, adresses et repères, bouteilles détenues, recharge prédite |
 | Parc de bouteilles | statut, requalification, non revenues > 90 j, blocage d'une bouteille ou d'un lot, historique des mouvements |
@@ -49,5 +49,5 @@ Un numéro de téléphone ne peut être que client, livreur ou vendeur (ou perso
 
 ## Version de la base
 
-Le dashboard attend la base à jour jusqu'à `20261208000002_site_hours.sql` (voir `../supabase/README.md`), ou `installation_complete.sql`.
+Le dashboard attend la base à jour jusqu'à `20261208000003_refill_history.sql` (voir `../supabase/README.md`), ou `installation_complete.sql`, qui peut être rejoué sans risque. Il reste utilisable avec une base plus ancienne, mais les achats et le matériel ne s'enregistrent qu'après cette mise à jour.
 "# Blue-energy-Dashboard" 

@@ -69,6 +69,25 @@ export function hoursRange(open: string | null | undefined, close: string | null
   return `${hourLabel(open)} – ${hourLabel(close)}`;
 }
 
+/** Type de commande : achat au point de vente ou livraison, de gaz ou de matériel à remplacer.
+ *  Une commande sans type (base ancienne) reste une livraison de gaz. */
+export function orderTypeLabel(kind?: string | null, mode?: string | null): string {
+  return `${mode === "achat" ? "Achat" : "Livraison"} de ${kind === "materiel" ? "matériel" : "gaz"}`;
+}
+
+/** Ce qui est commandé : « 2 × 12,5 kg » ou « Détendeur × 2 ». */
+export function orderWhat(o: { kind?: string | null; format: string; quantity: number; item_name?: string | null; item_qty?: number | null }): string {
+  if (o.kind === "materiel") return `${o.item_name ?? "Matériel"}${(o.item_qty ?? 1) > 1 ? ` × ${o.item_qty}` : ""}`;
+  return `${o.quantity > 1 ? `${o.quantity} × ` : ""}${FORMAT_LABEL[o.format] ?? o.format}`;
+}
+
+export const PAYMENT_KIND_LABEL: Record<string, string> = {
+  vente: "Vente",
+  consigne: "Consigne",
+  recharge_portefeuille: "Recharge portefeuille",
+  accessoire: "Matériel",
+};
+
 export const FORMAT_LABEL: Record<string, string> = { kg6: "6 kg", kg12: "12,5 kg" };
 
 export const PAYMENT_LABEL: Record<string, string> = {

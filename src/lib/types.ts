@@ -61,6 +61,12 @@ export interface OrderRow {
   weighed_kg: number | null;
   failure_reason: string | null;
   site_id: string | null;
+  /** Type de commande (absent d'une base ancienne : livraison de gaz). */
+  kind?: "gaz" | "materiel";
+  mode?: "livraison" | "achat";
+  item_code?: string | null;
+  item_name?: string | null;
+  item_qty?: number;
   created_at: string;
   delivered_at: string | null;
   minutes_open: number;

@@ -6,7 +6,7 @@ import { Chip, ErrorBox, Kpi, Loading, Topbar, Who } from "@/components/ui";
 import { OrderStatusChip } from "@/components/chips";
 import { q, startOfToday, useLive } from "@/lib/hooks";
 import { supabase } from "@/lib/supabase";
-import { CHANNEL_LABEL, FORMAT_LABEL, gnfShort, hhmm, phone as fmtPhone, ROLE_LABEL } from "@/lib/format";
+import { CHANNEL_LABEL, gnfShort, hhmm, orderTypeLabel, orderWhat, phone as fmtPhone, ROLE_LABEL } from "@/lib/format";
 import type { Kpis, OrderRow, PhoneConflict, SaleRow, VendorRow } from "@/lib/types";
 
 export default function Overview() {
@@ -68,17 +68,17 @@ export default function Overview() {
           <h3>File d'attente <Link href="/commandes" className="blue small">Tout voir</Link></h3>
           <div className="table-wrap">
             <table className="t">
-              <thead><tr><th>Commande</th><th>Client</th><th>Canal</th><th>Format</th><th>Créneau</th><th>Livreur</th><th>Statut</th></tr></thead>
+              <thead><tr><th>Commande</th><th>Client</th><th>Canal · type</th><th>Article</th><th>Créneau</th><th>Livreur</th><th>Statut</th></tr></thead>
               <tbody>
                 {queue.map((o) => (
                   <tr key={o.id}>
                     <td className="mono">{o.ref}<div className="small muted">{hhmm(o.created_at)}</div></td>
                     <td><Who name={o.customer_name} detail={o.area} light /></td>
-                    <td>{CHANNEL_LABEL[o.channel]}</td>
-                    <td>{o.quantity > 1 ? `${o.quantity} × ` : ""}{FORMAT_LABEL[o.format]}</td>
+                    <td>{CHANNEL_LABEL[o.channel]}<div className="small muted">{orderTypeLabel(o.kind, o.mode)}</div></td>
+                    <td>{orderWhat(o)}</td>
                     <td>{o.slot ?? "—"}</td>
-                    <td>{o.driver_name ?? <span className="orange">À affecter</span>}</td>
-                    <td><OrderStatusChip status={o.status} /></td>
+                    <td>{o.mode === "achat" ? <span className="muted">Retrait au point de vente</span> : o.driver_name ?? <span className="orange">À affecter</span>}</td>
+                    <td><OrderStatusChip status={o.status} mode={o.mode} /></td>
                   </tr>
                 ))}
                 {!queue.length && <tr><td colSpan={7} className="empty">Aucune commande en attente.</td></tr>}

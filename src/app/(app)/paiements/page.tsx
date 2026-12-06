@@ -5,7 +5,7 @@ import { Chip, ErrorBox, Kpi, Loading, Tabs, Topbar, Who } from "@/components/ui
 import { useAuth } from "@/components/auth";
 import { q, startOfToday, useLive } from "@/lib/hooks";
 import { supabase } from "@/lib/supabase";
-import { dayTime, gnf, gnfShort, PAYMENT_LABEL, ROLE_LABEL } from "@/lib/format";
+import { dayTime, gnf, gnfShort, PAYMENT_KIND_LABEL, PAYMENT_LABEL, ROLE_LABEL } from "@/lib/format";
 import type { Payment } from "@/lib/types";
 
 type P = "jour" | "7j" | "30j";
@@ -70,7 +70,7 @@ export default function PaymentsPage() {
                         <td>{p.profiles?.full_name ?? "—"}<div className="small muted">{p.profiles ? ROLE_LABEL[p.profiles.role] : ""}</div></td>
                         <td>{p.order_id ? "Livraison" : p.sale_id ? "Comptoir" : "—"}</td>
                         <td>{PAYMENT_LABEL[p.method]}</td>
-                        <td>{p.kind}</td>
+                        <td>{PAYMENT_KIND_LABEL[p.kind] ?? p.kind}</td>
                         <td>{gnf(p.amount)}</td>
                         <td>{p.method !== "especes" ? <span className="faint">—</span> : p.reconciled ? <Chip tone="green">Oui</Chip> : <Chip tone="orange">À remettre</Chip>}</td>
                       </tr>
